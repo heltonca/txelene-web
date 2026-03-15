@@ -1,0 +1,848 @@
+:root {
+  --primary: #b11226;
+  --dark: #222;
+  --gray: #666;
+  --light: #f5f5f5;
+  --white: #ffffff;
+  --primary-red: #b11226;
+  --accent-blue: #1b75bb;
+  --accent-yellow: #f9b233; /* Amarelo para o ponto de luz */
+  --accent-green: #00a99d;
+  --white: #ffffff;
+  --dark-text: #222;
+  --light-gray: #f5f5f5;
+  --txelene-gradient: linear-gradient(135deg, #b11226, #1b75bb);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 1. Header com "Vida": Linha de progresso no topo */
+.header {
+  border-bottom: 3px solid;
+  border-image: linear-gradient(to right, var(--primary-red), var(--accent-blue), var(--accent-yellow), var(--accent-green)) 1;
+}
+
+/* 2. Hero Section: Sobreposição Gradiente Profissional */
+.hero {
+  background: linear-gradient(135deg, rgba(177, 18, 38, 0.85), rgba(27, 117, 187, 0.85)), url('hero.jpg') center/cover no-repeat;
+  padding: 150px 0;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); /* Corte moderno */
+}
+
+.hero {
+  position: relative;
+  height: 100vh; /* Ocupa toda a altura da tela */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--white);
+  text-align: center;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -2;
+  transform: translate(-50%, -50%);
+  object-fit: cover; /* Garante que preencha tudo como um wallpaper */
+}
+
+/* Camada de cor para garantir legibilidade do texto */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradiente usando as cores da Txelene com transparência */
+  background: linear-gradient(135deg, rgba(177, 18, 38, 0.7), rgba(27, 117, 187, 0.7));
+  z-index: -1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Botões Dinâmicos */
+.btn.primary {
+  background: var(--txelene-gradient);
+  background-size: 200% auto;
+  transition: 0.5s;
+  border: none;
+  box-shadow: 0 4px 15px rgba(177, 18, 38, 0.4);
+}
+
+.btn.primary:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+}
+
+/* 4. Cards de Serviço com Cores Diferenciadas */
+.card {
+  transition: all 0.3s ease;
+  border-bottom: 4px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Cores por card para "mais vida" */
+.card:nth-child(1) { border-color: var(--primary-red); }
+.card:nth-child(2) { border-color: var(--accent-blue); }
+.card:nth-child(3) { border-color: var(--accent-green); }
+
+/* 5. Animação de Revelação (JS já preparado para isso) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.header {
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.logo img {
+  height: 48px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('hero.jpg') center/cover no-repeat;
+  color: var(--white);
+  padding: 120px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn.secondary {
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+.section {
+  padding: 70px 0;
+}
+
+.section.alt {
+  background: var(--light);
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.steps {
+  max-width: 700px;
+  margin: auto;
+}
+
+.markets {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  font-weight: bold;
+}
+
+.contact {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form input,
+.form textarea {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-message {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    width: 220px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
+/* Estilo do Botão WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  right: 40px;
+  background-color: var(--accent-green); /* Usa o verde do seu logo */
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  animation: pulse-green 2s infinite;
+}
+
+.whatsapp-icon {
+  width: 35px;
+  height: 35px;
+  fill: white;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background-color: var(--primary-red); /* Muda para o vermelho no hover */
+}
+
+/* Animação de Pulsação para dar "vida" */
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 169, 157, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(0, 169, 157, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 169, 157, 0); }
+}
+
+/* Ajuste para mobile */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* --- Estilos da Área de Contacto --- */
+#contact {
+  background-color: var(--white);
+  padding: 100px 0;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+  gap: 60px;
+  align-items: center;
+}
+
+/* Coluna 1: Avatar e Slogan */
+.contact-branding {
+  text-align: center;
+}
+
+.avatar-box {
+  margin-bottom: 20px;
+}
+
+.contact-avatar {
+  max-width: 380px; /* Tamanho considerável do boneco */
+  height: auto;
+  /* drop-shadow funciona melhor que box-shadow para PNGs transparentes */
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+  animation: floatAvatar 4s ease-in-out infinite; /* Animação de flutuação */
+}
+
+.slogan-text {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  /* Slogan com o gradiente do logo (Vermelho para Azul) */
+  background: linear-gradient(135deg, var(--primary-red), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slogan-subtext {
+  color: var(--dark-text);
+  font-size: 1.1rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Coluna 2: Formulário */
+.contact-form-container {
+  background-color: var(--light-gray);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-style {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-style input,
+.form-style textarea {
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.form-style input:focus,
+.form-style textarea:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 10px rgba(27, 117, 187, 0.1);
+}
+
+.form-style textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.form-status {
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* --- Animações --- */
+@keyframes floatAvatar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Secção de Serviços Colorida */
+#services {
+    /* Gradiente que atravessa as 4 cores do logo da Txelene */
+    background: linear-gradient(135deg, 
+        rgba(177, 18, 38, 0.9),  /* Vermelho */
+        rgba(27, 117, 187, 0.9), /* Azul */
+        rgba(251, 176, 59, 0.9), /* Amarelo */
+        rgba(0, 169, 157, 0.9)   /* Verde */
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite; /* Animação suave de movimento */
+    padding: 100px 0;
+    color: var(--white);
+    background: linear-gradient(-45deg, 
+        #b11226, 
+        #1b75bb, 
+        #f9b233, 
+        #00a99d
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite; /* Movimento suave */
+    padding: 100px 0;
+    color: var(--white);
+}
+
+/* Ajuste dos títulos na seção colorida */
+#services h2 {
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Cartões de serviço com Glassmorphism (efeito vidro) */
+#services .card {
+    background: rgba(255, 255, 255, 0.15); /* Fundo semi-transparente */
+    backdrop-filter: blur(10px); /* Desfoque de fundo */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    transition: transform 0.3s ease, background 0.3s ease;
+    background: rgba(255, 255, 255, 0.15); /* Fundo semi-transparente */
+    backdrop-filter: blur(10px); /* Efeito de desfoque */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+}
+
+#services .card h3 {
+    color: var(--accent-yellow); /* Destaque no título do serviço */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Sombra para destacar do fundo colorido */
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.3); /* Contorno leve */
+}
+
+#services .card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-10px);
+    color: var(--accent-yellow); /* O título brilha em amarelo no hover */
+    text-shadow: 0px 0px 15px rgba(35, 4, 122, 0.6); /* Brilho suave amarelo */
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.2);
+}
+
+/* Animação do Gradiente */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Responsividade para Mobile --- */
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr; /* Uma coluna no mobile */
+    gap: 40px;
+  }
+  
+  .contact-avatar {
+    max-width: 280px;
+  }
+  
+  .slogan-text {
+    font-size: 2.8rem;
+  }
+}
+
+/* Container do Mapa */
+.map-container {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  filter: drop-shadow(0 0 15px rgba(27, 117, 187, 0.3));
+}
+
+/* Linhas de conexão */
+.connection-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2;
+  stroke-dasharray: 5;
+}
+
+/* O Ponto de Luz (Energia/Logística) */
+.light-dot {
+  fill: var(--accent-yellow); /* Amarelo do logo para destaque */
+  filter: blur(1px) drop-shadow(0 0 8px var(--accent-yellow));
+}
+
+/* Nós das Cidades */
+.city-node {
+  fill: var(--white);
+}
+
+.city-node.durban {
+  fill: var(--primary-red);
+  animation: pulseNode 2s infinite;
+}
+
+.map-label {
+  fill: var(--white);
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Animações */
+@keyframes pulseNode {
+  0% { r: 6; opacity: 1; }
+  50% { r: 10; opacity: 0.7; }
+  100% { r: 6; opacity: 1; }
+}
+
+/* Revelar apenas quando a seção estiver visível */
+.markets-hero.visible .light-dot {
+  display: block;
+}
+
+/* Layout do Infográfico */
+.approach-infographic {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  position: relative;
+  margin-top: 50px;
+}
+
+/* Cartões de Passo */
+.step-card {
+  background: var(--white);
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top: 5px solid var(--primary-red);
+}
+
+.step-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Números Flutuantes */
+.step-number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--txelene-gradient);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.step-card h3 {
+  color: var(--dark-text);
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.4;
+}
+
+/* Cores Alternadas para dar "Vida" */
+.step-card:nth-child(2) { border-top-color: var(--accent-blue); }
+.step-card:nth-child(3) { border-top-color: var(--accent-yellow); }
+.step-card:nth-child(4) { border-top-color: var(--accent-green); }
+.step-card:nth-child(5) { border-top-color: var(--primary-red); }
+
+/* Animação em Cascata (Delay) */
+.step-card:nth-child(1).visible { transition-delay: 0.1s; }
+.step-card:nth-child(2).visible { transition-delay: 0.2s; }
+.step-card:nth-child(3).visible { transition-delay: 0.3s; }
+.step-card:nth-child(4).visible { transition-delay: 0.4s; }
+.step-card:nth-child(5).visible { transition-delay: 0.5s; }
+
+
+/* Layout dos Mapas */
+.maps-wrapper {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.map-item {
+  text-align: center;
+  width: 150px;
+  transition: transform 0.3s ease;
+}
+
+.map-item:hover {
+  transform: scale(1.1);
+}
+
+.map-svg {
+  width: 100px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.map-path {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: var(--accent-blue); /* Azul do logo */
+  stroke-width: 1.5;
+  transition: all 0.5s ease;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+}
+
+.visible .map-path {
+  animation: drawMap 3s forwards ease-in-out;
+  fill: rgba(27, 117, 187, 0.2);
+}
+
+/* Área de Logótipos (Carrossel Infinito) */
+.client-logos {
+  overflow: hidden;
+  padding: 40px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+}
+
+.logos-title {
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.logo-track {
+  display: flex;
+  width: calc(250px * 8); /* Ajuste conforme o número de logos */
+  animation: scrollLogos 20s linear infinite;
+}
+
+.client-link {
+  width: 200px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+
+.client-link img {
+  width: 100%;
+  filter: grayscale(1) brightness(2); /* Logos brancos para combinar */
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.client-link img:hover {
+  filter: grayscale(0) brightness(1);
+  opacity: 1;
+}
+
+/* Animações */
+@keyframes drawMap {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scrollLogos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-200px * 4)); }
+}
+
+.lang-switcher {
+    margin-left: 20px;
+}
+
+.btn-lang {
+    background: transparent;
+    border: 1px solid var(--primary-red);
+    color: var(--primary-red);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-lang:hover {
+    background: var(--txelene-gradient);
+    color: white;
+    border-color: transparent;
+}
+
+/* Secção Mercados com Gradiente Animado */
+.markets-hero {
+    position: relative;
+    /* Gradiente com as cores da marca: Vermelho, Azul, Amarelo e Verde */
+    background: linear-gradient(-45deg, 
+        #b11226, 
+        #1b75bb, 
+        #f9b233, 
+        #00a99d
+    );
+    background-size: 400% 400%;
+    animation: marketsGradient 12s ease infinite;
+    padding: 100px 0;
+    color: var(--white);
+    overflow: hidden;
+}
+
+/* Animação do fundo para dar "vida" */
+@keyframes marketsGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Camada de sobreposição para suavizar as cores e melhorar a leitura */
+.markets-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Escurece levemente o gradiente */
+    z-index: 1;
+}
+
+.markets-content {
+    position: relative;
+    z-index: 2; /* Garante que o texto e mapas fiquem acima do fundo */
+}
+
+/* Estilo para os Mapas (Efeito Neon) */
+.map-path {
+    stroke: var(--white);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* Estilo para os Logos dos Clientes (Efeito Vidro) */
+.client-logos {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    margin-top: 50px;
+}
